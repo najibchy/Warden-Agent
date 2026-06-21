@@ -1,5 +1,8 @@
 # Warden
 
+![Build Status](https://github.com/najibchy/cli-ai-agent/actions/workflows/build-executables.yml/badge.svg)
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
+
 A general-purpose AI agent you can run from your terminal — chat with it, hand it one-off tasks, and let it use tools (shell commands, file read/write, web fetching) to actually get things done, not just talk about them.
 
 Named for its core safety feature: Warden watches over any action that could change your system, and asks for your confirmation before it acts.
@@ -13,10 +16,21 @@ Built on Google's free-tier Gemini API.
 - **Tool use** — can run shell commands, read/write files, and fetch web pages on its own
 - **Safety gate** — any action that changes state (running a shell command, writing a file) requires your explicit `y/n` confirmation before it executes
 - **Persistent history** — every conversation is saved to disk and can be resumed with `--resume`
+- **Cross-platform** — adapts shell command syntax automatically for Windows, macOS, and Linux
 - **Configurable** — model and settings stored in `~/.config/warden/`
-- **Installable as a real command** — `pip install -e .` and run `warden` from anywhere
 
 ## Installation
+
+### Option 1: Prebuilt binary (no Python required)
+
+Download the latest binary for your OS from the [Releases page](https://github.com/najibchy/cli-ai-agent/releases) — `warden-linux`, `warden-macos`, or `warden-windows.exe`. On Linux/macOS, make it executable first:
+
+```bash
+chmod +x warden-linux   # or warden-macos
+./warden-linux chat
+```
+
+### Option 2: From source
 
 ```bash
 git clone https://github.com/najibchy/cli-ai-agent.git
@@ -63,15 +77,17 @@ Warden has access to four tools: `run_shell_command`, `read_file`, `write_file`,
 cli-ai-agent/
 ├── pyproject.toml
 ├── README.md
-├── .gitignore
+├── LICENSE
+├── run_warden.py          # Entry point used for standalone binary builds
+├── .github/workflows/      # CI: builds cross-platform executables on tagged releases
 ├── src/
 │   └── warden_agent/
 │       ├── __init__.py
-│       ├── cli.py        # CLI commands (chat, run, history)
-│       ├── agent.py      # Core agent loop, tool-calling, confirmation gate
-│       ├── tools.py      # Tool implementations
-│       ├── config.py     # Config file handling
-│       └── storage.py    # Conversation history persistence
+│       ├── cli.py          # CLI commands (chat, run, history)
+│       ├── agent.py        # Core agent loop, tool-calling, confirmation gate
+│       ├── tools.py        # Tool implementations
+│       ├── config.py       # Config file handling
+│       └── storage.py      # Conversation history persistence
 └── tests/
     ├── conftest.py
     ├── test_agent.py
@@ -92,8 +108,9 @@ PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 pytest -v
 - Python 3.12
 - [google-genai](https://github.com/googleapis/python-genai) — official Gemini API SDK
 - [Typer](https://typer.tiangolo.com/) — CLI framework
+- PyInstaller — standalone binary builds
 - pytest — testing
 
 ## License
 
-MIT
+MIT — see [LICENSE](LICENSE)
