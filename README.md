@@ -1,0 +1,97 @@
+# CLI AI Agent
+
+A general-purpose AI agent you can run from your terminal — chat with it, hand it one-off tasks, and let it use tools (shell commands, file read/write, web fetching) to actually get things done, not just talk about them.
+
+Built on Google's free-tier Gemini API.
+
+## Features
+
+- **Interactive chat mode** — multi-turn conversation with full context memory
+- **One-off task mode** — `agent run "task"` for quick automation without entering a session
+- **Tool use** — the agent can run shell commands, read/write files, and fetch web pages on its own
+- **Safety gate** — any action that changes state (running a shell command, writing a file) requires your explicit `y/n` confirmation before it executes
+- **Persistent history** — every conversation is saved to disk and can be resumed with `--resume`
+- **Configurable** — model and settings stored in `~/.config/cli-ai-agent/`
+- **Installable as a real command** — `pip install -e .` and run `agent` from anywhere
+
+## Installation
+
+```bash
+git clone https://github.com/najibchy/cli-ai-agent.git
+cd cli-ai-agent
+python3 -m venv venv
+source venv/bin/activate
+pip install -e .
+```
+
+### API Key
+
+Get a free Gemini API key at [aistudio.google.com/apikey](https://aistudio.google.com/apikey), then:
+
+```bash
+mkdir -p ~/.config/cli-ai-agent
+echo "GEMINI_API_KEY=your_key_here" > ~/.config/cli-ai-agent/.env
+```
+
+Edit that file and replace `your_key_here` with your real key.
+
+## Usage
+
+```bash
+# Start an interactive chat session
+agent chat
+
+# Resume your most recent conversation
+agent chat --resume
+
+# Run a single one-off task
+agent run "Summarize the README.md in this directory"
+
+# List past conversation sessions
+agent history
+```
+
+## How tool calling & safety work
+
+The agent has access to four tools: `run_shell_command`, `read_file`, `write_file`, and `fetch_url`. Read-only tools run automatically. Anything that changes your system (`run_shell_command`, `write_file`) pauses and shows you exactly what it wants to do — you approve or decline before it runs.
+
+## Project structure
+
+```
+cli-ai-agent/
+├── pyproject.toml
+├── README.md
+├── .gitignore
+├── src/
+│   └── cli_ai_agent/
+│       ├── __init__.py
+│       ├── cli.py        # CLI commands (chat, run, history)
+│       ├── agent.py      # Core agent loop, tool-calling, confirmation gate
+│       ├── tools.py      # Tool implementations
+│       ├── config.py     # Config file handling
+│       └── storage.py    # Conversation history persistence
+└── tests/
+    ├── conftest.py
+    ├── test_agent.py
+    ├── test_config.py
+    ├── test_storage.py
+    └── test_tools.py
+```
+
+## Running tests
+
+```bash
+pip install -e ".[dev]"
+pytest -v
+```
+
+## Tech stack
+
+- Python 3.12
+- [google-genai](https://github.com/googleapis/python-genai) — official Gemini API SDK
+- [Typer](https://typer.tiangolo.com/) — CLI framework
+- pytest — testing
+
+## License
+
+MIT

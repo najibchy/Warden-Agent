@@ -1,0 +1,28 @@
+[project]
+name = "cli-ai-agent"
+version = "0.1.0"
+description = "A general-purpose AI agent for the command line, powered by Google Gemini"
+requires-python = ">=3.10"
+dependencies = [
+    "google-genai",
+    "python-dotenv",
+    "typer",
+    "requests",
+]
+
+[project.scripts]
+agent = "cli_ai_agent.cli:app"
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:launch_pytest -p no:launch_testing"
