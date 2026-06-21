@@ -1,6 +1,5 @@
 # Warden
 
-![Build Status](https://github.com/najibchy/cli-ai-agent/actions/workflows/build-executables.yml/badge.svg)
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 
 A general-purpose AI agent you can run from your terminal — chat with it, hand it one-off tasks, and let it use tools (shell commands, file read/write, web fetching) to actually get things done, not just talk about them.
