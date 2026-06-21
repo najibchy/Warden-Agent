@@ -1,18 +1,20 @@
-# CLI AI Agent
+# Warden
 
 A general-purpose AI agent you can run from your terminal — chat with it, hand it one-off tasks, and let it use tools (shell commands, file read/write, web fetching) to actually get things done, not just talk about them.
+
+Named for its core safety feature: Warden watches over any action that could change your system, and asks for your confirmation before it acts.
 
 Built on Google's free-tier Gemini API.
 
 ## Features
 
 - **Interactive chat mode** — multi-turn conversation with full context memory
-- **One-off task mode** — `agent run "task"` for quick automation without entering a session
-- **Tool use** — the agent can run shell commands, read/write files, and fetch web pages on its own
+- **One-off task mode** — `warden run "task"` for quick automation without entering a session
+- **Tool use** — can run shell commands, read/write files, and fetch web pages on its own
 - **Safety gate** — any action that changes state (running a shell command, writing a file) requires your explicit `y/n` confirmation before it executes
 - **Persistent history** — every conversation is saved to disk and can be resumed with `--resume`
-- **Configurable** — model and settings stored in `~/.config/cli-ai-agent/`
-- **Installable as a real command** — `pip install -e .` and run `agent` from anywhere
+- **Configurable** — model and settings stored in `~/.config/warden/`
+- **Installable as a real command** — `pip install -e .` and run `warden` from anywhere
 
 ## Installation
 
@@ -29,8 +31,8 @@ pip install -e .
 Get a free Gemini API key at [aistudio.google.com/apikey](https://aistudio.google.com/apikey), then:
 
 ```bash
-mkdir -p ~/.config/cli-ai-agent
-echo "GEMINI_API_KEY=your_key_here" > ~/.config/cli-ai-agent/.env
+mkdir -p ~/.config/warden
+echo "GEMINI_API_KEY=your_key_here" > ~/.config/warden/.env
 ```
 
 Edit that file and replace `your_key_here` with your real key.
@@ -39,21 +41,21 @@ Edit that file and replace `your_key_here` with your real key.
 
 ```bash
 # Start an interactive chat session
-agent chat
+warden chat
 
 # Resume your most recent conversation
-agent chat --resume
+warden chat --resume
 
 # Run a single one-off task
-agent run "Summarize the README.md in this directory"
+warden run "Summarize the README.md in this directory"
 
 # List past conversation sessions
-agent history
+warden history
 ```
 
 ## How tool calling & safety work
 
-The agent has access to four tools: `run_shell_command`, `read_file`, `write_file`, and `fetch_url`. Read-only tools run automatically. Anything that changes your system (`run_shell_command`, `write_file`) pauses and shows you exactly what it wants to do — you approve or decline before it runs.
+Warden has access to four tools: `run_shell_command`, `read_file`, `write_file`, and `fetch_url`. Read-only tools run automatically. Anything that changes your system (`run_shell_command`, `write_file`) pauses and shows you exactly what it wants to do — you approve or decline before it runs.
 
 ## Project structure
 
@@ -63,7 +65,7 @@ cli-ai-agent/
 ├── README.md
 ├── .gitignore
 ├── src/
-│   └── cli_ai_agent/
+│   └── warden_agent/
 │       ├── __init__.py
 │       ├── cli.py        # CLI commands (chat, run, history)
 │       ├── agent.py      # Core agent loop, tool-calling, confirmation gate
@@ -82,7 +84,7 @@ cli-ai-agent/
 
 ```bash
 pip install -e ".[dev]"
-pytest -v
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 pytest -v
 ```
 
 ## Tech stack

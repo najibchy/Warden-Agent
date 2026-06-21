@@ -53,7 +53,7 @@ class Agent:
         )
 
     def _confirm(self, name: str, args: dict) -> bool:
-        print("\n⚠️  Warden wants to perform a potentially destructive action:")
+        print("\nWarden wants to perform a potentially destructive action:")
         if name == "run_shell_command":
             print(f"   Command: {args.get('command')}")
         elif name == "write_file":
