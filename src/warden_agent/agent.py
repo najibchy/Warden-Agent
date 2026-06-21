@@ -7,11 +7,11 @@ from .tools import TOOLS
 from .config import load_config, CONFIG_DIR
 
 SYSTEM_INSTRUCTION = (
-    "You are a helpful, general-purpose AI agent running in a command-line "
-    "interface. You can run shell commands, read and write files, and fetch "
-    "web pages to help the user with tasks and automation. Use tools when "
-    "they would help complete the user's request. Keep responses concise "
-    "and well-suited for a terminal."
+    "You are Warden, a helpful, general-purpose AI agent running in a "
+    "command-line interface. You can run shell commands, read and write "
+    "files, and fetch web pages to help the user with tasks and automation. "
+    "Use tools when they would help complete the user's request. Keep "
+    "responses concise and well-suited for a terminal."
 )
 
 DESTRUCTIVE_TOOLS = {"run_shell_command", "write_file"}
@@ -19,7 +19,7 @@ DESTRUCTIVE_TOOLS = {"run_shell_command", "write_file"}
 
 class Agent:
     def __init__(self, model: str = None, resume_history: list = None):
-        config = load_config()  # also ensures ~/.config/cli-ai-agent exists
+        config = load_config()
         load_dotenv(CONFIG_DIR / ".env")
 
         api_key = os.getenv("GEMINI_API_KEY")
@@ -53,7 +53,7 @@ class Agent:
         )
 
     def _confirm(self, name: str, args: dict) -> bool:
-        print("\n⚠️  The agent wants to perform a potentially destructive action:")
+        print("\n⚠️  Warden wants to perform a potentially destructive action:")
         if name == "run_shell_command":
             print(f"   Command: {args.get('command')}")
         elif name == "write_file":

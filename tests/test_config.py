@@ -1,4 +1,4 @@
-from cli_ai_agent.config import load_config, save_config, DEFAULT_CONFIG
+from warden_agent.config import load_config, save_config, DEFAULT_CONFIG
 
 
 def test_load_config_creates_default(isolated_config_dir):

@@ -1,6 +1,6 @@
 from unittest.mock import patch, MagicMock
 
-from cli_ai_agent.tools import run_shell_command, read_file, write_file, fetch_url
+from warden_agent.tools import run_shell_command, read_file, write_file, fetch_url
 
 
 def test_run_shell_command_success():
@@ -39,10 +39,10 @@ def test_fetch_url_success():
     mock_response.text = "Hello from the web"
     mock_response.raise_for_status = MagicMock()
 
-    with patch("cli_ai_agent.tools.requests.get", return_value=mock_response):
+    with patch("warden_agent.tools.requests.get", return_value=mock_response):
         assert fetch_url("https://example.com") == "Hello from the web"
 
 
 def test_fetch_url_error():
-    with patch("cli_ai_agent.tools.requests.get", side_effect=Exception("network down")):
+    with patch("warden_agent.tools.requests.get", side_effect=Exception("network down")):
         assert "Error" in fetch_url("https://example.com")

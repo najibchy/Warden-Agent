@@ -1,8 +1,8 @@
 import pytest
 
-from cli_ai_agent import config as config_module
-from cli_ai_agent import storage as storage_module
-from cli_ai_agent import agent as agent_module
+from warden_agent import config as config_module
+from warden_agent import storage as storage_module
+from warden_agent import agent as agent_module
 
 
 @pytest.fixture(autouse=True)

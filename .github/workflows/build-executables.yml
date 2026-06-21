@@ -1,0 +1,53 @@
+name: Build Executables
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+jobs:
+  build:
+    name: Build (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            asset_name: warden-linux
+          - os: windows-latest
+            asset_name: warden-windows.exe
+          - os: macos-latest
+            asset_name: warden-macos
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          pip install -e .
+          pip install pyinstaller
+
+      - name: Build executable
+        run: pyinstaller --onefile --name warden run_warden.py
+
+      - name: Rename output (Linux/macOS)
+        if: matrix.os != 'windows-latest'
+        run: mv dist/warden dist/${{ matrix.asset_name }}
+
+      - name: Rename output (Windows)
+        if: matrix.os == 'windows-latest'
+        run: move dist\warden.exe dist\${{ matrix.asset_name }}
+        shell: cmd
+
+      - name: Upload to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/${{ matrix.asset_name }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

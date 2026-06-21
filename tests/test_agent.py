@@ -1,7 +1,7 @@
 from unittest.mock import patch, MagicMock
 import pytest
 
-from cli_ai_agent.agent import Agent
+from warden_agent.agent import Agent
 
 
 def make_mock_response(text="", function_calls=None):
@@ -19,7 +19,7 @@ def mock_chat(monkeypatch):
     client_instance = MagicMock()
     client_instance.chats.create.return_value = chat
 
-    with patch("cli_ai_agent.agent.genai.Client", return_value=client_instance):
+    with patch("warden_agent.agent.genai.Client", return_value=client_instance):
         yield chat
 
 

@@ -1,4 +1,4 @@
-from cli_ai_agent import storage
+from warden_agent import storage
 
 
 def test_new_session_id_format():
